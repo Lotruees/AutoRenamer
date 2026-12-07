@@ -280,7 +280,6 @@ namespace AutoMog
                 Console.WriteLine($"FAILED LOADING: {filePath}");
                 return;
             }
-
             List<String> NameMaps = new List<string>();
             List<int> indexes = new List<int>();
             bool found = false;
@@ -306,8 +305,9 @@ namespace AutoMog
 
             foreach (FString RefAssetPath in Asset.GetNameMapIndexList())
             {
+
                 // Referenced Asset never had any equivalent so we skip
-                if (batchFiles.FindAll(x => ParsePath(x) == RefAssetPath.ToString()).Count >= 1) continue;
+                if (modFiles.FindAll(x => x.assetPath == RefAssetPath.ToString()).Count <= 0) { index++; continue; }
 
                 if (RefAssetPath.ToString().Contains("/") && !RefAssetPath.ToString().Contains("/Script/"))
                 {
@@ -341,7 +341,7 @@ namespace AutoMog
                         foreach (string filee in batchFiles)
                         {
                             // Referenced Asset never had any equivalent so we skip
-                            if (modFiles.FindAll(x => x.filePath == RefAssetPath.ToString()).Count <= 0) break;
+                            if (modFiles.FindAll(x => x.assetPath == RefAssetPath.ToString()).Count <= 0) break;
 
                             refFound = false;
                             ClearCurrentConsoleLine();
@@ -465,7 +465,7 @@ namespace AutoMog
                 curAss.assetPath = GetAssetPathName(currentFile,1);
                 curAss.assetName = GetAssetPathName(currentFile,0);
 
-                curAss.referencedAssets = program.RefAssetWalker(currentFile, filepath, batchFiles, batchFiles.IndexOf(file));
+                curAss.referencedAssets = program.RefAssetWalker(currentFile, ParsePath(currentFile), batchFiles, batchFiles.IndexOf(file));
 
                 AllAssets.Add(curAss);
                 cont++;
@@ -631,7 +631,6 @@ namespace AutoMog
                     // Main Asset Check
                     if (String.Equals(parsedPath, RefAssetPath.ToString(), StringComparison.OrdinalIgnoreCase))
                     {
-
                         found = true;
                         itemIndex = index;
                         internalParsedPath = ParsePath(batchFiles.ElementAt(curIndex));
