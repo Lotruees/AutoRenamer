@@ -429,7 +429,7 @@ namespace AutoMog
         string ParsePath(string path, bool keepExtension = false)
         {
             string internalParsedPath = "";
-            internalParsedPath = "/Game" + Regex.Replace(path.Split("/Content")[1], "\\u005C", "/");
+            internalParsedPath = "/Game" + Regex.Replace(path.Split("\\Content")[1], "\\u005C", "/");
             if (!keepExtension) internalParsedPath = Regex.Replace(internalParsedPath, "\\.uasset|\\.umap", "");
             return internalParsedPath;
         }
